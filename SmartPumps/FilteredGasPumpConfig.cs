@@ -51,7 +51,9 @@ namespace PeterHan.SmartPumps {
 				EffectText = null,
 				Entombs = true,
 				Floods = true,
-				HeatGeneration = 0.25f,
+				// Vanilla Gas Pump emits no self-heat (GasPumpConfig.SelfHeatKilowattsWhenActive = 0,
+				// still true on U60-766861), so the filtered gas pump shouldn't either. (local fix)
+				HeatGeneration = 0.0f,
 				Height = 2,
 				HP = 30,
 				LogicIO = {
