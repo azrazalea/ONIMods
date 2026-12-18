@@ -73,7 +73,15 @@ namespace PeterHan.StockBugFix {
 		[JsonProperty]
 		public bool FixMoveToErrand { get; set; }
 
+		/// <summary>
+		/// If true, unreachable build sites keep their unreachable highlight after overlays.
+		/// </summary>
+		[Option("Fix Unreachable Highlight", "Keeps unreachable construction sites highlighted as unreachable after an overlay is\r\nclosed or scrolled off screen.")]
+		[JsonProperty]
+		public bool FixUnreachableHighlight { get; set; }
+
 		public StockBugFixOptions() {
+			FixUnreachableHighlight = true;
 			FixMoveToErrand = true;
 			DelayModsMenu = true;
 			FixOverheat = true;
