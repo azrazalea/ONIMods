@@ -66,7 +66,15 @@ namespace PeterHan.StockBugFix {
 		[JsonProperty]
 		public StoreFoodCategory StoreFoodChoreType { get; set; }
 
+		/// <summary>
+		/// If true, fixes Move To errands that are ignored after one chunk of the move is cancelled.
+		/// </summary>
+		[Option("Fix Move To Errand", "Fixes Move To errands that every Duplicant ignores after the move of one\r\nchunk of a multi-chunk pile is cancelled.")]
+		[JsonProperty]
+		public bool FixMoveToErrand { get; set; }
+
 		public StockBugFixOptions() {
+			FixMoveToErrand = true;
 			DelayModsMenu = true;
 			FixOverheat = true;
 			FixTraits = true;
