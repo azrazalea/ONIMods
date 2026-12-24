@@ -80,7 +80,15 @@ namespace PeterHan.StockBugFix {
 		[JsonProperty]
 		public bool FixUnreachableHighlight { get; set; }
 
+		/// <summary>
+		/// If true, resource amounts do not stay "..." after viewing a planetoid with no items.
+		/// </summary>
+		[Option("Fix Resource Amounts", "Fixes resource amounts that stay \"...\" after viewing a planetoid with no items.")]
+		[JsonProperty]
+		public bool FixResourceAmounts { get; set; }
+
 		public StockBugFixOptions() {
+			FixResourceAmounts = true;
 			FixUnreachableHighlight = true;
 			FixMoveToErrand = true;
 			DelayModsMenu = true;
